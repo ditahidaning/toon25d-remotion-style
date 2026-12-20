@@ -197,7 +197,7 @@ export const LOOKS: Record<string, Look> = {
   hanam: {hair: 'spiky', hairColor: '#17141f', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', backpack: true, size: 0.73},
   ido: {hair: 'curl', hairColor: '#241a20', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', size: 0.72},
   opal: {hair: 'swoop', hairColor: '#2a2438', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', size: 0.74},
-  sani: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', cap: '#17141f', size: 0.71},
+  sani: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', hat: 'beanie', hatColor: '#17141f', size: 0.71},
   sihah: {hair: 'hijab', hairColor: '#fbf9ff', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', female: true, blush: true, size: 0.73},
 };
 
