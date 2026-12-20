@@ -187,18 +187,18 @@ export const LOOKS: Record<string, Look> = {
   itSuggeritrice: {hair: 'bob', hairColor: '#b8b0c8', top: 'cardigan', topColor: '#5a4a6a', inner: '#f2efe8', pants: '#2a2f45', female: true, glasses: true, size: 0.98},
   itSindaco: {hair: 'none', hairColor: '#cfc3b0', top: 'vest', topColor: '#7b3f55', inner: '#f2efe8', pants: '#2f2a3d', hat: 'tophat', hatColor: '#2a2630', mustache: '#cfc3b0', bowtie: '#2f8a4a', scarf: '#2f8a4a', skin: '#ecdfd2', size: 1.04},
   bnApu: {hair: 'bun', hairColor: '#241d2e', top: 'jacket', topColor: '#a03e66', inner: '#e8e0d8', pants: '#2d3b55', female: true, blush: true},
-  /* SDN 010 Concong Dalam cast (Sei Hukum): seragam SD merah-putih, hijab putih untuk siswi, ukuran anak */
-  ibuDita: {hair: 'hijab', hairColor: '#eadfc4', top: 'jacket', topColor: '#9a8250', inner: '#f6f3fc', pants: '#6b5a3c', female: true, blush: true},
-  fendi: {hair: 'bob', hairColor: '#1d1a26', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', size: 0.72},
-  dela: {hair: 'hijab', hairColor: '#f6f3fc', top: 'shirt', topColor: '#f6f3fc', pants: '#b5333a', female: true, blush: true, pencil: true, size: 0.74},
-  gania: {hair: 'hijab', hairColor: '#f6f3fc', top: 'vest', topColor: '#8e2434', inner: '#f6f3fc', pants: '#c0392b', female: true, blush: true, size: 0.71},
-  hilwa: {hair: 'hijab', hairColor: '#f1eef9', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', female: true, blush: true, size: 0.70},
-  api: {hair: 'swoop', hairColor: '#17141f', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', size: 0.73},
-  hanam: {hair: 'spiky', hairColor: '#17141f', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', backpack: true, size: 0.73},
-  ido: {hair: 'curl', hairColor: '#241a20', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', size: 0.72},
-  opal: {hair: 'swoop', hairColor: '#2a2438', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', size: 0.74},
-  sani: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', hat: 'beanie', hatColor: '#17141f', size: 0.71},
-  sihah: {hair: 'hijab', hairColor: '#fbf9ff', top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', female: true, blush: true, size: 0.73},
+  /* SDN 010 Concong Dalam cast: koko mint + peci untuk siswa, jilbab warna khas siswi, Ido tanpa kopiah seragam SD */
+  ibuDita: {hair: 'hijab', hairColor: '#18181b', top: 'cardigan', topColor: '#1b1918', inner: '#efe3ce', pants: '#1a1a1d', female: true, blush: true, skin: '#e6bca0'},
+  sani: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#4dd8c3', pants: '#2d3b55', hat: 'beanie', hatColor: '#1a1a1d', size: 0.71, skin: '#c68e68'},
+  opal: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#bcefd3', pants: '#2d3b55', hat: 'beanie', hatColor: '#1a1a1d', size: 0.74, skin: '#ba825e'},
+  hanam: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#8fe3c8', pants: '#2d3b55', hat: 'beanie', hatColor: '#1a1a1d', backpack: true, size: 0.73, skin: '#ba825e'},
+  fendi: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#8fe3c8', pants: '#2d3b55', hat: 'beanie', hatColor: '#1a1a1d', size: 0.72, skin: '#c68e68'},
+  api: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#8fe3c8', pants: '#2d3b55', hat: 'beanie', hatColor: '#7a3a5a', size: 0.73, skin: '#ba825e'},
+  ido: {hair: 'swoop', hairColor: '#17141f', top: 'shirt', topColor: '#f6f3fc', pants: '#8b1e24', size: 0.72, skin: '#c68e68'},
+  sihah: {hair: 'hijab', hairColor: '#f4f6fa', top: 'sweater', topColor: '#8fe3c8', pants: '#2d3b55', female: true, blush: true, size: 0.73, skin: '#c68e68'},
+  gania: {hair: 'hijab', hairColor: '#6b4747', top: 'sweater', topColor: '#6b4747', pants: '#2d3b55', female: true, blush: true, size: 0.71, skin: '#c68e68'},
+  hilwa: {hair: 'hijab', hairColor: '#f4f6fa', top: 'sweater', topColor: '#a8d8c8', pants: '#2d3b55', female: true, blush: true, size: 0.70, skin: '#c68e68'},
+  dela: {hair: 'hijab', hairColor: '#4d2b24', top: 'sweater', topColor: '#8fe3c8', pants: '#2d3b55', female: true, blush: true, pencil: true, size: 0.74, skin: '#c68e68'},
 };
 
 export interface CharState {
