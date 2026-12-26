@@ -75,7 +75,14 @@ export interface Look {
   stripes?: string;   // horizontal stripes on the torso (gondoliere)
   prop?: Prop;        // default handheld prop (right hand; valigia = left hand)
   /** body size multiplier (children ~0.72) so a kid is not a scaled-down adult-height clone */
-  size?: number;
+  size?: number;   /** SDN 010 only (all optional; absent = unchanged for every other cast):       chest name tag, per-child face geometry, peci / hijab / koko identity. */  
+  nameTag?: string;  
+  faceVar?: {fw: number; fh: number; eyeW: number; eyeH: number; eyeGap: number; brow: number; nose: number; lip: number; ear: number; cheek: number};  
+  peci?: 'sani' | 'opal' | 'hanam' | 'fendi' | 'api';  
+  hijabDetail?: 'polos' | 'manik' | 'renda' | 'v-kepang';  
+  koko?: 'zip' | 'kancing' | 'dasi';  
+  crop?: boolean;
+  /* rambut cepak (Ido) */
 }
 
 /** Generic cast presets (change freely – this is a kit, not a story). */
@@ -188,17 +195,28 @@ export const LOOKS: Record<string, Look> = {
   itSindaco: {hair: 'none', hairColor: '#cfc3b0', top: 'vest', topColor: '#7b3f55', inner: '#f2efe8', pants: '#2f2a3d', hat: 'tophat', hatColor: '#2a2630', mustache: '#cfc3b0', bowtie: '#2f8a4a', scarf: '#2f8a4a', skin: '#ecdfd2', size: 1.04},
   bnApu: {hair: 'bun', hairColor: '#241d2e', top: 'jacket', topColor: '#a03e66', inner: '#e8e0d8', pants: '#2d3b55', female: true, blush: true},
   /* SDN 010 Concong Dalam cast: koko mint + peci untuk siswa, jilbab warna khas siswi, Ido tanpa kopiah seragam SD */
-  ibuDita: {hair: 'hijab', hairColor: '#18181b', top: 'cardigan', topColor: '#1b1918', inner: '#efe3ce', pants: '#1a1a1d', female: true, blush: true, skin: '#e6bca0'},
-  sani: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#4dd8c3', pants: '#2d3b55', hat: 'beanie', hatColor: '#1a1a1d', size: 0.71, skin: '#c68e68'},
-  opal: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#bcefd3', pants: '#2d3b55', hat: 'beanie', hatColor: '#1a1a1d', size: 0.74, skin: '#ba825e'},
-  hanam: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#8fe3c8', pants: '#2d3b55', hat: 'beanie', hatColor: '#1a1a1d', backpack: true, size: 0.73, skin: '#ba825e'},
-  fendi: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#8fe3c8', pants: '#2d3b55', hat: 'beanie', hatColor: '#1a1a1d', size: 0.72, skin: '#c68e68'},
-  api: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#8fe3c8', pants: '#2d3b55', hat: 'beanie', hatColor: '#7a3a5a', size: 0.73, skin: '#ba825e'},
-  ido: {hair: 'swoop', hairColor: '#17141f', top: 'shirt', topColor: '#f6f3fc', pants: '#8b1e24', size: 0.72, skin: '#c68e68'},
-  sihah: {hair: 'hijab', hairColor: '#f4f6fa', top: 'sweater', topColor: '#8fe3c8', pants: '#2d3b55', female: true, blush: true, size: 0.73, skin: '#c68e68'},
-  gania: {hair: 'hijab', hairColor: '#6b4747', top: 'sweater', topColor: '#6b4747', pants: '#2d3b55', female: true, blush: true, size: 0.71, skin: '#c68e68'},
-  hilwa: {hair: 'hijab', hairColor: '#f4f6fa', top: 'sweater', topColor: '#a8d8c8', pants: '#2d3b55', female: true, blush: true, size: 0.70, skin: '#c68e68'},
-  dela: {hair: 'hijab', hairColor: '#4d2b24', top: 'sweater', topColor: '#8fe3c8', pants: '#2d3b55', female: true, blush: true, pencil: true, size: 0.74, skin: '#c68e68'},
+  ibuDita: {hair: 'hijab', hairColor: '#18181b', top: 'cardigan', topColor: '#1b1918', inner: '#efe3ce', pants: '#1a1a1d', female: true, blush: true, skin: '#e0b18e', nameTag: 'BU DITA',
+    faceVar: {fw: 0.97, fh: 1.02, eyeW: 1.05, eyeH: 1.1, eyeGap: 0.98, brow: 0.75, nose: 0.9, lip: 1.05, ear: 0.9, cheek: 0.7}},
+  sani: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#17c3b2', pants: '#2d3b55', hat: 'beanie', hatColor: '#111114', size: 0.7, skin: '#b97f56', nameTag: 'SANI', peci: 'sani', koko: 'kancing',
+    faceVar: {fw: 1, fh: 1, eyeW: 0.95, eyeH: 0.55, eyeGap: 1.02, brow: 1, nose: 1, lip: 0.9, ear: 1, cheek: 0.4}},
+  opal: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#c9f2dc', pants: '#2d3b55', hat: 'beanie', hatColor: '#2a211c', size: 0.76, skin: '#dca26e', nameTag: 'OPAL', peci: 'opal', koko: 'zip',
+    faceVar: {fw: 0.9, fh: 1.07, eyeW: 1.35, eyeH: 0.8, eyeGap: 0.94, brow: 0.6, nose: 0.75, lip: 1.15, ear: 0.85, cheek: 0.2}},
+  hanam: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#7fe0bd', pants: '#2d3b55', hat: 'beanie', hatColor: '#1c2438', size: 0.74, skin: '#c98f5f', nameTag: 'HANAM', peci: 'hanam', koko: 'kancing',
+    faceVar: {fw: 0.86, fh: 1.1, eyeW: 1.3, eyeH: 1.5, eyeGap: 0.92, brow: 0.8, nose: 0.85, lip: 0.8, ear: 1.15, cheek: 0.15}},
+  fendi: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#9be8cd', pants: '#2d3b55', hat: 'beanie', hatColor: '#241a12', size: 0.68, skin: '#a96f47', nameTag: 'FENDI', peci: 'fendi', koko: 'kancing',
+    faceVar: {fw: 1.14, fh: 0.92, eyeW: 1.1, eyeH: 1.15, eyeGap: 1.08, brow: 1.1, nose: 1.2, lip: 1.25, ear: 0.95, cheek: 1}},
+  api: {hair: 'none', hairColor: '#17141f', top: 'shirt', topColor: '#6fd8b8', pants: '#2d3b55', hat: 'beanie', hatColor: '#7a2e6d', size: 0.72, skin: '#e2aa72', nameTag: 'API', peci: 'api', koko: 'kancing',
+    faceVar: {fw: 1.06, fh: 0.97, eyeW: 1.2, eyeH: 0.95, eyeGap: 1.05, brow: 1.8, nose: 1.1, lip: 1, ear: 1.25, cheek: 0.6}},
+  ido: {hair: 'none', hairColor: '#17141f', crop: true, top: 'shirt', topColor: '#f6f3fc', pants: '#c0392b', size: 0.78, skin: '#bd7f55', nameTag: 'IDO', koko: 'dasi',
+    faceVar: {fw: 0.95, fh: 1.04, eyeW: 1.25, eyeH: 0.65, eyeGap: 0.97, brow: 1.3, nose: 0.95, lip: 1.35, ear: 1.05, cheek: 0.35}},
+  sihah: {hair: 'hijab', hairColor: '#f4f6fa', top: 'sweater', topColor: '#8fe3c8', pants: '#2d3b55', female: true, blush: true, size: 0.7, skin: '#d29a6a', nameTag: 'SIHAH', hijabDetail: 'polos',
+    faceVar: {fw: 0.96, fh: 1.03, eyeW: 1.3, eyeH: 0.9, eyeGap: 0.96, brow: 0.55, nose: 0.8, lip: 0.95, ear: 0.8, cheek: 0.55}},
+  gania: {hair: 'hijab', hairColor: '#6b3436', top: 'sweater', topColor: '#6b4747', pants: '#2d3b55', female: true, blush: true, size: 0.75, skin: '#b57a50', nameTag: 'GANIA', hijabDetail: 'manik',
+    faceVar: {fw: 0.89, fh: 1.08, eyeW: 1.25, eyeH: 1.35, eyeGap: 0.93, brow: 0.9, nose: 0.9, lip: 1.1, ear: 0.85, cheek: 0.3}},
+  hilwa: {hair: 'hijab', hairColor: '#f4f6fa', top: 'sweater', topColor: '#a8d8c8', pants: '#2d3b55', female: true, blush: true, size: 0.67, skin: '#e6b57e', nameTag: 'HILWA', hijabDetail: 'renda',
+    faceVar: {fw: 1.15, fh: 0.91, eyeW: 1.2, eyeH: 1.3, eyeGap: 1.09, brow: 0.7, nose: 1.05, lip: 1.2, ear: 0.9, cheek: 1}},
+  dela: {hair: 'hijab', hairColor: '#4d2b24', top: 'sweater', topColor: '#8fe3c8', pants: '#2d3b55', female: true, blush: true, pencil: true, size: 0.73, skin: '#a8734c', nameTag: 'DELA', hijabDetail: 'v-kepang',
+    faceVar: {fw: 1.04, fh: 0.98, eyeW: 1, eyeH: 0.6, eyeGap: 1.04, brow: 1.15, nose: 1, lip: 0.85, ear: 0.95, cheek: 0.65}},
 };
 
 export interface CharState {
@@ -913,6 +931,27 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       ctx.strokeStyle = '#3a3550'; ctx.lineWidth = 12;
       ctx.beginPath(); ctx.moveTo(250, 436); ctx.lineTo(398, 680); ctx.stroke();
     }
+    /* SDN 010 clothing identity: Opal zip koko, button koko for the other boys, Ido maroon tie */
+    if (look.koko) {
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (look.koko === 'dasi') {
+        ctx.beginPath(); ctx.moveTo(302, 438); ctx.lineTo(338, 438); ctx.lineTo(332, 478); ctx.lineTo(308, 478); ctx.closePath();
+        ctx.fillStyle = '#7a1f2b'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(308, 478); ctx.lineTo(332, 478); ctx.lineTo(340, 618); ctx.lineTo(320, 644); ctx.lineTo(300, 618); ctx.closePath();
+        ctx.fillStyle = '#8b2434'; ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(306, 520); ctx.lineTo(334, 500); ctx.moveTo(308, 566); ctx.lineTo(336, 546); ctx.stroke();
+      } else {
+        ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(HX, 452); ctx.lineTo(HX, 688); ctx.stroke();
+        if (look.koko === 'zip') {
+          ctx.strokeStyle = '#5a6a72'; ctx.lineWidth = 9; ctx.setLineDash([7, 7]); ctx.beginPath(); ctx.moveTo(HX, 458); ctx.lineTo(HX, 684); ctx.stroke(); ctx.setLineDash([]);
+          ctx.beginPath(); ctx.roundRect(HX - 9, 462, 18, 34, 6); ctx.fillStyle = '#c8d2d8'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+        } else {
+          [496, 552, 608, 660].forEach((yy) => { ctx.beginPath(); ctx.arc(HX, yy, 8, 0, Math.PI * 2); ctx.fillStyle = '#fffdf4'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); });
+        }
+        ctx.beginPath(); ctx.arc(HX, 446, 44, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.stroke();
+      }
+      ctx.restore();
+    }
     // right arm in front of torso
     limb(ctx, R, 52, tc, bt, sd + 40);
     if (prop && !LEFT_PROPS.includes(prop)) drawProp(ctx, prop, R[2][0], R[2][1], frame, look);
@@ -928,6 +967,25 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
 
   /* head */
   const head = () => {
+    /* SDN 010 chest name tag: drawn AFTER body() (arms/hands/hijab drape) so it is never covered,
+       but re-applies the exact body turn + breath transform so it moves with the torso. Hidden from behind. */
+    if (look.nameTag && !s.back) {
+      ctx.save();
+      const turn = clamp((s.facing ?? 0) + s.lookX * 0.5, -1, 1);
+      ctx.translate(HX + turn * 30, 0); ctx.scale(1 - 0.3 * Math.abs(turn), 1); ctx.translate(-HX, 0);
+      ctx.translate(HX, 690); ctx.scale(1, 1 + breath); ctx.translate(-HX, -690);
+      ctx.font = '900 40px "Montserrat", "Arial Black", sans-serif';
+      const tw = ctx.measureText(look.nameTag).width;
+      const w = clamp(tw + 42, 156, 220), h = 62, x = HX - w / 2, y = 572 - h / 2;
+      ctx.beginPath(); ctx.roundRect(x + 4, y + 6, w, h, 14); ctx.fillStyle = 'rgba(20,12,40,0.28)'; ctx.fill();
+      ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fillStyle = '#fffdf4'; ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.fillStyle = '#c0392b'; ctx.fillRect(x + 10, y + 9, w - 20, 7);
+      [x + 16, x + w - 16].forEach((px) => { ctx.beginPath(); ctx.arc(px, y + 13, 4, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill(); });
+      ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(look.nameTag, HX, y + h / 2 + 7, w - 28);
+      ctx.restore();
+    }
     ctx.save();
     // v6 overlapping action: head squashes on an expression change (pop), drags opposite to an arm swing, nods on speech stress
     const pop = s.pop ?? 0;
@@ -937,6 +995,8 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     ctx.scale(1 + pop * 0.03, 1 - pop * 0.045);
     ctx.rotate(sway - armMove * 0.03);
     ctx.translate(-HX, -410 + bob + nod);
+    /* SDN 010 face shape: tirus/oval/bulat/chubby via head-space scale (skull, ears, hijab, peci follow) */
+    if (look.faceVar) { ctx.translate(HX, HY); ctx.scale(look.faceVar.fw, look.faceVar.fh); ctx.translate(-HX, -HY); }
     // neck
     { // v11 neck: tapered column that flares into the trapezius, chin cast shadow, collar ring (v10 = flat rectangle box on top of the collar)
       const caps = look.top === 'jacket' || look.top === 'cardigan' || look.top === 'vest' || look.top === 'cassock';
@@ -951,13 +1011,14 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       }
     }
     // ears
-    shape(ctx, circlePts(HX - HR + 4, HY + 26, 24, 28, 14), skin, sd + 51, bt, 7, 1);
-    shape(ctx, circlePts(HX + HR - 4, HY + 26, 24, 28, 14), skin, sd + 52, bt, 7, 1);
+    shape(ctx, circlePts(HX - HR + 4, HY + 26, 24 * (look.faceVar?.ear ?? 1), 28 * (look.faceVar?.ear ?? 1), 14), skin, sd + 51, bt, 7, 1);
+    shape(ctx, circlePts(HX + HR - 4, HY + 26, 24 * (look.faceVar?.ear ?? 1), 28 * (look.faceVar?.ear ?? 1), 14), skin, sd + 52, bt, 7, 1);
+    if (look.faceVar) { ctx.save(); ctx.strokeStyle = 'rgba(90,45,25,0.45)'; ctx.lineWidth = 4; ctx.lineCap = 'round'; [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.arc(HX + sg * (HR - 4), HY + 26, 11 * (look.faceVar?.ear ?? 1), sg > 0 ? -1.2 : Math.PI - 1.2, sg > 0 ? 1.2 : Math.PI + 1.2); ctx.stroke(); }); ctx.restore(); }
     // skull
     const g = ctx.createRadialGradient(HX - 50, HY - 60, 20, HX, HY, HR + 10);
-    g.addColorStop(0, '#fbf9ff');
+    g.addColorStop(0, look.faceVar ? shadeCol(skin, 1.16) : '#fbf9ff');
     g.addColorStop(0.55, skin);
-    g.addColorStop(1, '#c9c3e2');
+    g.addColorStop(1, look.faceVar ? shadeCol(skin, 0.84) : '#c9c3e2');
     shape(ctx, eggPts(HX, HY, HR, 48), g, sd + 53, bt, 10, 2.4);
 
     if (s.back) drawBackOfHead(); else drawHairFront();
@@ -1025,6 +1086,32 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       ctx.beginPath(); ctx.ellipse(320, 128, 190, 28, 0, 0, Math.PI * 2); fillPath(hc);
       ctx.beginPath(); ctx.roundRect(232, -44, 176, 180, 12); fillPath(hc);
       ctx.beginPath(); ctx.roundRect(232, 86, 176, 28, 4); ctx.fillStyle = '#c4443f'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    } else if (look.peci) {
+      /* SDN 010 peci per boy (locked visual data), all sitting on the same crown line y=178 */
+      const dia = (x: number, y: number, r: number, c: string) => { ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.72, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r * 0.72, y); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke(); };
+      const flower = (x: number, y: number, c: string) => { ctx.fillStyle = c; for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; ctx.beginPath(); ctx.arc(x + Math.cos(a) * 11, y + Math.sin(a) * 11, 7, 0, Math.PI * 2); ctx.fill(); } ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fillStyle = '#f2c14e'; ctx.fill(); };
+      if (look.peci === 'sani') { /* tall plain black peci */
+        ctx.beginPath(); ctx.roundRect(204, 26, 232, 152, 16); fillPath('#111114');
+        ctx.strokeStyle = 'rgba(255,255,255,0.20)'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(238, 48); ctx.lineTo(238, 150); ctx.stroke();
+      } else if (look.peci === 'opal') { /* domed peci, copper floral embroidery */
+        ctx.beginPath(); ctx.moveTo(190, 178); ctx.quadraticCurveTo(188, 54, 320, 50); ctx.quadraticCurveTo(452, 54, 450, 178); ctx.closePath(); fillPath(hc);
+        flower(248, 104, '#b87333'); flower(320, 86, '#cd8a45'); flower(392, 104, '#b87333'); flower(284, 142, '#cd8a45'); flower(356, 142, '#b87333');
+        ctx.strokeStyle = '#b87333'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(198, 166); ctx.quadraticCurveTo(320, 150, 442, 166); ctx.stroke();
+      } else if (look.peci === 'hanam') { /* white-silver embroidery */
+        ctx.beginPath(); ctx.roundRect(198, 72, 244, 106, 28); fillPath(hc);
+        [238, 284, 320, 356, 402].forEach((x, i) => dia(x, i % 2 ? 112 : 126, 17, i % 2 ? '#c9d4e2' : '#f4f7fb'));
+        ctx.strokeStyle = '#e8eef6'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(212, 88); ctx.quadraticCurveTo(320, 74, 428, 88); ctx.moveTo(212, 160); ctx.quadraticCurveTo(320, 146, 428, 160); ctx.stroke();
+      } else if (look.peci === 'fendi') { /* flat cylinder, gold wajik band */
+        ctx.beginPath(); ctx.roundRect(194, 82, 252, 96, 10); fillPath(hc);
+        ctx.beginPath(); ctx.roundRect(194, 116, 252, 40, 4); ctx.fillStyle = '#3a2415'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+        [226, 268, 310, 352, 394].forEach((x) => dia(x, 136, 16, '#e8b93c'));
+      } else { /* api: colourful ethnic kopiah */
+        ctx.beginPath(); ctx.roundRect(196, 64, 248, 114, 24); fillPath(hc);
+        ctx.save(); ctx.beginPath(); ctx.roundRect(196, 64, 248, 114, 24); ctx.clip();
+        ['#c0392b', '#e8b93c', '#17a398', '#e86a92'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(196, 84 + i * 24, 248, 13); });
+        [228, 272, 316, 360, 404].forEach((x, i) => dia(x, 122, 15, i % 2 ? '#fff3d6' : '#2a1a3a'));
+        ctx.restore(); ctx.beginPath(); ctx.roundRect(196, 64, 248, 114, 24); stroke();
+      }
     } else if (h === 'beanie') {
       ctx.beginPath(); ctx.moveTo(172, 176); ctx.quadraticCurveTo(168, 46, 320, 46); ctx.quadraticCurveTo(472, 46, 468, 176); ctx.closePath(); fillPath(hc);
       ctx.beginPath(); ctx.roundRect(166, 148, 308, 46, 20); fillPath(dk);
@@ -1151,6 +1238,30 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         break;
       default: break;
     }
+    /* SDN 010 hijab identity + Ido cepak crop */
+    if (look.crop) {
+      ctx.beginPath(); ctx.ellipse(HX, HY - 4, HR - 2, HR - 8, 0, Math.PI + 0.28, Math.PI * 2 - 0.28);
+      ctx.quadraticCurveTo(HX + 70, HY - 96, HX, HY - 88); ctx.quadraticCurveTo(HX - 70, HY - 96, HX - HR + 8, HY - 44); ctx.closePath();
+      ctx.fillStyle = hc; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(HX + i * 30, HY - 128 + Math.abs(i) * 9); ctx.lineTo(HX + i * 34, HY - 100 + Math.abs(i) * 7); ctx.stroke(); }
+    }
+    if (look.hair === 'hijab' && look.hijabDetail) {
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const edge = (rx: number, ry: number, fn: (x: number, y: number) => void) => { for (let k = 0; k <= 14; k++) { const a = Math.PI * (1.04 + (k / 14) * 0.92); fn(HX + Math.cos(a) * rx, HY + 20 + Math.sin(a) * ry); } };
+      if (look.hijabDetail === 'manik') { /* Gania: orange beads */
+        edge(HR - 28, HR - 34, (x, y) => { ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fillStyle = '#f28c28'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke(); });
+      } else if (look.hijabDetail === 'renda') { /* Hilwa: small lace scallops */
+        edge(HR - 27, HR - 33, (x, y) => { ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fillStyle = '#fff8ee'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(90,80,110,0.55)'; ctx.stroke(); });
+      } else if (look.hijabDetail === 'polos') { /* Sihah: plain, one soft seam */
+        ctx.beginPath(); ctx.ellipse(HX, HY + 20, HR - 22, HR - 28, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.strokeStyle = 'rgba(90,100,130,0.35)'; ctx.lineWidth = 4; ctx.stroke();
+      } else { /* Dela: V point + cream braid */
+        ctx.beginPath(); ctx.moveTo(HX - 106, HY + 86); ctx.lineTo(HX, HY + 198); ctx.lineTo(HX + 106, HY + 86); ctx.lineTo(HX + 76, HY + 72); ctx.lineTo(HX, HY + 156); ctx.lineTo(HX - 76, HY + 72); ctx.closePath();
+        ctx.fillStyle = hc; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
+        ctx.setLineDash([11, 8]); ctx.strokeStyle = '#f0dfba'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(HX - 90, HY + 80); ctx.lineTo(HX, HY + 180); ctx.lineTo(HX + 90, HY + 80); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
     if (look.cap) {
       // coppola: flat wide cap with a short brim, sits on the upper skull
       ctx.beginPath();
@@ -1192,6 +1303,8 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const blink = s.blink !== undefined ? clamp(s.blink) : bp < 5 ? Math.abs(bp - 2.5) / 2.5 : 1;
     const lid = ex.lid * blink;
     const flush = ex.flush ?? 0;
+    /* SDN 010 cheeks: chubby faces get fuller cheek shading, tirus faces almost none */
+    if (look.faceVar) { ctx.save(); ctx.fillStyle = 'rgba(130,64,32,' + (0.05 + look.faceVar.cheek * 0.13) + ')'; [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.ellipse(sg * (84 + look.faceVar!.cheek * 10), 52, 20 + look.faceVar!.cheek * 14, 13 + look.faceVar!.cheek * 8, 0, 0, Math.PI * 2); ctx.fill(); }); ctx.restore(); }
     if (look.blush || flush > 0.02) {
       ctx.fillStyle = `rgba(255,110,145,${(look.blush ? 0.42 : 0.12) + flush * 0.34})`;
       [[-92, 44], [92, 44]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 24 + flush * 6, 14 + flush * 3, 0, 0, Math.PI * 2); ctx.fill(); });
@@ -1207,7 +1320,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     // eyes
     [-1, 1].forEach((side) => {
-      const x = side * 54;
+      const x = side * 54 * (look.faceVar?.eyeGap ?? 1);
       const y = 0;
       const winkShut = ex.wink === side;
       if (lid < 0.16 || winkShut) {
@@ -1238,11 +1351,11 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         else if (ex.eyes === 'slit') { ctx.beginPath(); ctx.ellipse(ex0, cy + 3, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x - side * 26, cy - 16 - 6); ctx.lineTo(x + side * 26, cy - 4); ctx.stroke(); }
         else { ctx.beginPath(); ctx.ellipse(ex0, cy, 10.5, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#ff9a2e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(ex0, cy, 17, 21, 0, 0, Math.PI * 2); ctx.stroke(); ctx.strokeStyle = INK; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(ex0 + 3, cy - 5, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 24, cy - 14); ctx.quadraticCurveTo(x, cy - 20, x + 24, cy - 10 + (side > 0 ? 0 : 0)); ctx.stroke(); }
       } else {
-        const eh = Math.max(4, 13 * Math.min(lid, 1.2));
+        const eh = Math.max(3, 13 * Math.min(lid, 1.2) * (look.faceVar?.eyeH ?? 1));
         const lidOpen = clamp((lid - 0.45) / 0.55); // v10: the lid line floats ABOVE an open bead (v9 pinned it to the bead = permanently half-asleep)
         const cy = y + 6;
         ctx.beginPath();
-        ctx.ellipse(x + lk * 3, cy, (look.female ? 11 : 9.5) * (ex.sparkle ? 1.5 : 1), (look.female ? eh * 1.12 : eh) * (ex.sparkle ? 1.2 : 1), 0, 0, Math.PI * 2);
+        ctx.ellipse(x + lk * 3, cy, (look.female ? 11 : 9.5) * (look.faceVar?.eyeW ?? 1) * (ex.sparkle ? 1.5 : 1), (look.female ? eh * 1.12 : eh) * (ex.sparkle ? 1.2 : 1), 0, 0, Math.PI * 2);
         ctx.fill();
         // glossy specular dot (reference: black bead eyes with a white highlight)
         if (eh > 7) {
@@ -1266,11 +1379,11 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     // brows
     ctx.lineWidth = 7;
     [-1, 1].forEach((side) => {
-      const x = side * 54;
+      const x = side * 54 * (look.faceVar?.eyeGap ?? 1);
       const y = -46 + ex.browY + (side === 1 && ex.browR ? ex.browR : 0) - (s.stress ? clamp(s.stress) * 6 : 0);
       const inner = ex.tilt * 34; // + = inner end down (sly/angry), - = inner end up (sad)
       // v11 tapered brow (lens shape, thick in the middle, pointed ends) — v10 was a uniform 7 px wire
-      const tw = look.female ? 5.2 : 8.2, bx0 = x - side * 27, by0 = y + inner, bx1 = x + side * 27, by1 = y - inner * 0.4;
+      const tw = (look.female ? 5.2 : 8.2) * (look.faceVar?.brow ?? 1), bx0 = x - side * 27, by0 = y + inner, bx1 = x + side * 27, by1 = y - inner * 0.4;
       ctx.beginPath();
       ctx.moveTo(bx0, by0);
       ctx.quadraticCurveTo(x, y - 9 - tw * 1.1, bx1, by1);
@@ -1280,7 +1393,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.stroke();
     });
     // mouth (v12: shifts with the turn like the eyes do, v11 left it glued to the centre line = flat sticker on a 3/4 head)
-    ctx.save(); ctx.translate(lk * 7, 0);
+    ctx.save(); ctx.translate(lk * 7, 0); ctx.scale(look.faceVar?.lip ?? 1, 1);
     const my = 72;
     ctx.lineWidth = 7;
     const talkOpen = s.talk ? (s.mouth !== undefined ? 3 + clamp(s.mouth) * 17 : 5 + Math.abs(Math.sin(frame * 0.85)) * 15) : 0;
@@ -1368,8 +1481,10 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(-70, -6 + up, 6, 11, 0.5, 0, Math.PI * 2); ctx.ellipse(38, -6 + up, 6, 11, 0.5, 0, Math.PI * 2); ctx.fill();
     }
     // v7 nose nub: appears only once the head turns (front view stays nose-less like the film, 3/4 and profile gain a bridge)
+    /* SDN 010 nose + lower lip (front view too, sized per child; replaces the generic turn-only nub) */
+    if (look.faceVar) { const nn = look.faceVar.nose, nx = lk * 7; ctx.save(); ctx.strokeStyle = 'rgba(70,38,28,0.75)'; ctx.lineCap = 'round'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(nx - 2, 16); ctx.quadraticCurveTo(nx + 7 * nn, 34, nx + 3 * nn, 44); ctx.quadraticCurveTo(nx - 4 * nn, 50, nx - 11 * nn, 46); ctx.stroke(); ctx.strokeStyle = 'rgba(165,72,62,0.55)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(nx - 15 * look.faceVar.lip, 96); ctx.quadraticCurveTo(nx, 104, nx + 15 * look.faceVar.lip, 96); ctx.stroke(); ctx.restore(); }
     const nz = clamp((Math.abs(lk) - 0.45) / 0.5);
-    if (nz > 0.02) {
+    if (nz > 0.02 && !look.faceVar) {
       const sg = Math.sign(lk) || 1;
       ctx.save(); ctx.globalAlpha = nz; ctx.strokeStyle = INK; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(sg * 3, 20); ctx.quadraticCurveTo(sg * (12 + nz * 9), 36, sg * 4, 46); ctx.stroke(); ctx.restore();
